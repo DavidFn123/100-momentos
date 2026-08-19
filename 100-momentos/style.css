@@ -1,0 +1,485 @@
+/* ==========================================================================
+   RESET & VARIABLES
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+    /* Tema Novia (Rosa) */
+    --bg-novia-1: #fff0f5;
+    --bg-novia-2: #ffe4e1;
+    --primary-novia: #ff69b4;
+    --primary-novia-dark: #ff1493;
+    --accent-novia: #ffb6c1;
+    --card-novia-bg: #ffffff;
+    --text-novia: #4a2e35;
+
+    /* Tema Novio (Gris/Neutro) */
+    --bg-novio-1: #f4f5f7;
+    --bg-novio-2: #e2e8f0;
+    --primary-novio: #4a5568;
+    --primary-novio-dark: #2d3748;
+    --accent-novio: #cbd5e0;
+    --card-novio-bg: #ffffff;
+    --text-novio: #1a202c;
+
+    /* Transición de tema */
+    --transicion-suave: background-color 0.6s ease, color 0.6s ease, border-color 0.6s ease, box-shadow 0.6s ease;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 20px 10px;
+    transition: var(--transicion-suave);
+}
+
+/* Temas dinámicos aplicados al body */
+body.tema-novia {
+    background: linear-gradient(135deg, var(--bg-novia-1), var(--bg-novia-2));
+    color: var(--text-novia);
+}
+
+body.tema-novio {
+    background: linear-gradient(135deg, var(--bg-novio-1), var(--bg-novio-2));
+    color: var(--text-novio);
+}
+
+/* ==========================================================================
+   ESTRUCTURA GENERAL
+   ========================================================================== */
+.contenedor-principal {
+    width: 100%;
+    max-width: 1000px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+header p {
+    font-size: 1.1rem;
+    opacity: 0.85;
+}
+
+/* ==========================================================================
+   INDICADOR DE TURNO Y PROGRESO
+   ========================================================================== */
+.seccion-estado {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.indicador-turno {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 28px;
+    border-radius: 50px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease, var(--transicion-suave);
+}
+
+body.tema-novia .indicador-turno {
+    background-color: #ffffff;
+    color: var(--primary-novia-dark);
+    border: 2px solid var(--primary-novia);
+}
+
+body.tema-novio .indicador-turno {
+    background-color: #ffffff;
+    color: var(--primary-novio-dark);
+    border: 2px solid var(--primary-novio);
+}
+
+.indicador-turno.animar-turno {
+    animation: pulsoTurno 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes pulsoTurno {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+}
+
+.contenedor-progreso {
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+}
+
+.texto-contador {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.barra-progreso-bg {
+    width: 100%;
+    height: 14px;
+    background-color: rgba(0,0,0,0.08);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.barra-progreso-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 10px;
+    transition: width 0.4s ease, var(--transicion-suave);
+}
+
+body.tema-novia .barra-progreso-fill {
+    background: linear-gradient(90deg, var(--accent-novia), var(--primary-novia-dark));
+}
+
+body.tema-novio .barra-progreso-fill {
+    background: linear-gradient(90deg, var(--accent-novio), var(--primary-novio-dark));
+}
+
+/* ==========================================================================
+   SECTOR RULETA / SELECTOR
+   ========================================================================== */
+.seccion-ruleta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin: 10px 0;
+}
+
+.caja-ruleta {
+    width: 110px;
+    height: 80px;
+    background: #ffffff;
+    border-radius: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    border: 3px solid transparent;
+    transition: var(--transicion-suave);
+}
+
+body.tema-novia .caja-ruleta { border-color: var(--accent-novia); }
+body.tema-novio .caja-ruleta { border-color: var(--accent-novio); }
+
+.numero-ruleta {
+    font-size: 2.5rem;
+    font-weight: 800;
+}
+
+body.tema-novia .numero-ruleta { color: var(--primary-novia-dark); }
+body.tema-novio .numero-ruleta { color: var(--primary-novio-dark); }
+
+/* BOTONES */
+.btn-principal, .btn-secundario, .btn-icono {
+    border: none;
+    outline: none;
+    cursor: pointer;
+    font-weight: 700;
+    border-radius: 50px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, var(--transicion-suave);
+}
+
+.btn-principal {
+    padding: 14px 40px;
+    font-size: 1.1rem;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+body.tema-novia .btn-principal {
+    background: linear-gradient(135deg, var(--primary-novia), var(--primary-novia-dark));
+}
+
+body.tema-novio .btn-principal {
+    background: linear-gradient(135deg, var(--primary-novio), var(--primary-novio-dark));
+}
+
+.btn-principal:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+}
+
+.btn-principal:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.btn-principal:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-secundario {
+    padding: 10px 22px;
+    font-size: 0.9rem;
+    background: #ffffff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+body.tema-novia .btn-secundario { color: var(--primary-novia-dark); border: 1px solid var(--accent-novia); }
+body.tema-novio .btn-secundario { color: var(--primary-novio-dark); border: 1px solid var(--accent-novio); }
+
+.btn-secundario:hover { transform: translateY(-1px); }
+
+.btn-icono {
+    padding: 10px 18px;
+    font-size: 0.9rem;
+    background: rgba(255,255,255,0.8);
+}
+
+body.tema-novia .btn-icono { color: var(--text-novia); }
+body.tema-novio .btn-icono { color: var(--text-novio); }
+
+/* ==========================================================================
+   TABLERO DE 100 CARTAS
+   ========================================================================== */
+.tablero-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 8px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(8px);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+}
+
+/* CARTA INDIVIDUAL */
+.carta {
+    aspect-ratio: 3/4;
+    background: #ffffff;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.06);
+    transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.25s ease, opacity 0.3s ease;
+    user-select: none;
+    position: relative;
+    border: 1px solid rgba(0,0,0,0.04);
+}
+
+.carta:hover:not(.usada) {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.12);
+    z-index: 2;
+}
+
+.carta-numero {
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+body.tema-novia .carta-numero { color: var(--text-novia); }
+body.tema-novio .carta-numero { color: var(--text-novio); }
+
+.carta-icono {
+    font-size: 0.75rem;
+    margin-top: 2px;
+    opacity: 0.8;
+}
+
+/* Estado de carta usada */
+.carta.usada {
+    opacity: 0.35;
+    background-color: #e0e0e0;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.carta.usada .carta-icono {
+    color: #2e7d32;
+    font-weight: bold;
+}
+
+/* Animación de carta resaltada al salir en la ruleta */
+.carta.resaltada {
+    animation: resaltarCarta 0.8s ease infinite alternate;
+    z-index: 10;
+}
+
+@keyframes resaltarCarta {
+    0% {
+        transform: scale(1.1);
+        box-shadow: 0 0 10px var(--primary-novia);
+    }
+    100% {
+        transform: scale(1.25);
+        box-shadow: 0 0 25px var(--primary-novia-dark);
+    }
+}
+
+body.tema-novio .carta.resaltada {
+    animation: resaltarCartaNovio 0.8s ease infinite alternate;
+}
+
+@keyframes resaltarCartaNovio {
+    0% {
+        transform: scale(1.1);
+        box-shadow: 0 0 10px var(--primary-novio);
+    }
+    100% {
+        transform: scale(1.25);
+        box-shadow: 0 0 25px var(--primary-novio-dark);
+    }
+}
+
+/* ==========================================================================
+   MODALES
+   ========================================================================== */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    padding: 20px;
+}
+
+.modal-overlay.activo {
+    opacity: 1;
+    visibility: visible;
+}
+
+.contenido-modal {
+    background: #ffffff;
+    width: min(90%, 650px);
+    border-radius: 24px;
+    padding: 35px 30px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    transform: scale(0.8);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    position: relative;
+}
+
+.modal-overlay.activo .contenido-modal {
+    transform: scale(1);
+}
+
+.modal-decoracion {
+    font-size: 2rem;
+}
+
+.contenido-modal h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+body.tema-novia .contenido-modal h2 { color: var(--primary-novia-dark); }
+body.tema-novio .contenido-modal h2 { color: var(--primary-novio-dark); }
+
+#textoPregunta {
+    font-size: 1.3rem;
+    line-height: 1.5;
+    font-weight: 600;
+    color: #2d3748;
+    margin: 10px 0;
+}
+
+.modal-subtexto {
+    font-size: 0.95rem;
+    opacity: 0.7;
+    font-style: italic;
+}
+
+.modal-acciones {
+    display: flex;
+    gap: 12px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* ==========================================================================
+   FOOTER CONTROLES
+   ========================================================================== */
+.controles-footer {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN
+   ========================================================================== */
+@media (max-width: 850px) {
+    .tablero-grid {
+        grid-template-columns: repeat(8, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    header h1 {
+        font-size: 1.8rem;
+    }
+
+    .tablero-grid {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 6px;
+        padding: 10px;
+    }
+
+    .carta-numero {
+        font-size: 0.85rem;
+    }
+
+    .contenido-modal {
+        padding: 25px 20px;
+    }
+
+    #textoPregunta {
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 400px) {
+    .tablero-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}

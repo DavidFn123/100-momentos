@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>100 Momentos - Preguntas para Enamorarse</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="tema-novia">
+
+    <div class="contenedor-principal">
+        <header>
+            <h1>100 MOMENTOS</h1>
+            <p>100 preguntas para conocernos un poquito más</p>
+        </header>
+
+        <main>
+            <section class="seccion-estado" aria-label="Estado del juego">
+                <div id="indicadorTurno" class="indicador-turno">
+                    <span class="icono-turno">💗</span>
+                    <span id="textoTurno">TURNO DE NOVIA</span>
+                </div>
+
+                <div class="contenedor-progreso">
+                    <div id="textoContador" class="texto-contador">PREGUNTAS UTILIZADAS: 0 / 100</div>
+                    <div class="barra-progreso-bg">
+                        <div id="barraProgreso" class="barra-progreso-fill"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="seccion-ruleta" aria-label="Selector de números">
+                <div class="caja-ruleta">
+                    <div id="numeroRuleta" class="numero-ruleta">--</div>
+                </div>
+                <button id="btnTirar" class="btn-principal">TIRAR</button>
+            </section>
+
+            <section id="tablero" class="tablero-grid" aria-label="Tablero de 100 cartas">
+                <!-- 100 cartas generadas mediante JS -->
+            </section>
+
+            <footer class="controles-footer">
+                <button id="btnSonido" class="btn-icono" aria-label="Conmutar sonido">🔊 Sonido ON</button>
+                <button id="btnNuevaPartida" class="btn-secundario">NUEVA PARTIDA</button>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Modal Pregunta -->
+    <div id="modalPregunta" class="modal-overlay" aria-hidden="true" role="dialog">
+        <div class="contenido-modal">
+            <span class="modal-decoracion">✨</span>
+            <h2 id="numeroPregunta">PREGUNTA #--</h2>
+            <p id="textoPregunta">Cargando pregunta...</p>
+            <p class="modal-subtexto">Tómense su tiempo para responder 💗</p>
+            <button id="btnCambiarTurno" class="btn-principal">CAMBIAR DE TURNO</button>
+        </div>
+    </div>
+
+    <!-- Modal Confirmación Nueva Partida -->
+    <div id="modalConfirmar" class="modal-overlay" aria-hidden="true" role="dialog">
+        <div class="contenido-modal">
+            <h2>¿Comenzar nueva partida?</h2>
+            <p>Se perderá todo el progreso actual de las 100 preguntas.</p>
+            <div class="modal-acciones">
+                <button id="btnCancelarNueva" class="btn-secundario">CANCELAR</button>
+                <button id="btnConfirmarNueva" class="btn-principal">NUEVA PARTIDA</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Cargar Partida Existente -->
+    <div id="modalRecuperar" class="modal-overlay" aria-hidden="true" role="dialog">
+        <div class="contenido-modal">
+            <h2>PARTIDA ENCONTRADA</h2>
+            <p>Se encontró una partida guardada. ¿Quieres continuarla o empezar de nuevo?</p>
+            <div class="modal-acciones">
+                <button id="btnContinuarCargada" class="btn-principal">CONTINUAR</button>
+                <button id="btnIniciarNuevaCargada" class="btn-secundario">NUEVA PARTIDA</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Fin de Juego -->
+    <div id="modalFinJuego" class="modal-overlay" aria-hidden="true" role="dialog">
+        <div class="contenido-modal">
+            <span class="modal-decoracion">🎉</span>
+            <h2>¡HAN COMPLETADO 100 MOMENTOS!</h2>
+            <p>Han respondido las 100 preguntas.</p>
+            <p class="modal-subtexto">Esperamos que hayan descubierto algo nuevo el uno del otro. 💗</p>
+            <button id="btnFinNuevaPartida" class="btn-principal">NUEVA PARTIDA</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
